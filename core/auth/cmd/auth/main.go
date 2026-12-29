@@ -9,6 +9,7 @@ import (
 
 	"github.com/MallyCent/group_project/core/auth/internal/handler"
 	"github.com/MallyCent/group_project/core/auth/internal/storage"
+	"github.com/MallyCent/group_project/core/auth/internal/token"
 )
 
 func main() {
@@ -35,9 +36,20 @@ func main() {
 	mux.Handle("GET /oauth2/jwks", handler.JWKS(keys))
 
 	clients := storage.NewClientStore(pool)
+	signingKey, err := keys.ActiveSigningKey(context.Background())
+	if err != nil {
+		log.Fatalf("signing key: %v", err)
+	}
+	tokenIssuer, err := token.NewIssuer(issuer, pool, signingKey)
+	if err != nil {
+		log.Fatalf("token issuer: %v", err)
+	}
+
 	mux.Handle("POST /oauth2/token", &handler.TokenEndpoint{
-		Clients:  clients,
-		Branches: map[string]handler.Branch{},
+		Clients: clients,
+		Branches: map[string]handler.Branch{
+			"refresh_token": handler.RefreshBranch(tokenIssuer),
+		},
 	})
 
 	server := &http.Server{
