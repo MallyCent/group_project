@@ -4,8 +4,10 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
+	"github.com/MallyCent/group_project/core/auth/internal/handler"
 	"github.com/MallyCent/group_project/core/auth/internal/storage"
 )
 
@@ -23,6 +25,14 @@ func main() {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok\n"))
 	})
+
+	issuer := os.Getenv("ISSUER")
+	if issuer == "" {
+		issuer = "http://127.0.0.1:8080"
+	}
+	keys := storage.NewSigningKeyStore(pool)
+	mux.Handle("GET /.well-known/oauth-authorization-server", handler.Metadata(issuer))
+	mux.Handle("GET /oauth2/jwks", handler.JWKS(keys))
 
 	server := &http.Server{
 		Addr:              "127.0.0.1:8080",
