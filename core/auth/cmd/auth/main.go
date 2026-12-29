@@ -34,6 +34,12 @@ func main() {
 	mux.Handle("GET /.well-known/oauth-authorization-server", handler.Metadata(issuer))
 	mux.Handle("GET /oauth2/jwks", handler.JWKS(keys))
 
+	clients := storage.NewClientStore(pool)
+	mux.Handle("POST /oauth2/token", &handler.TokenEndpoint{
+		Clients:  clients,
+		Branches: map[string]handler.Branch{},
+	})
+
 	server := &http.Server{
 		Addr:              "127.0.0.1:8080",
 		Handler:           mux,
