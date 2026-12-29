@@ -46,6 +46,10 @@ WHERE client_id = $1`
 		return nil, fmt.Errorf("get client %q: %w", clientID, err)
 	}
 
+	if !c.Active {
+		return nil, ErrClientNotFound
+	}
+
 	c.ClientType = model.ClientType(clientType)
 	return &c, nil
 }

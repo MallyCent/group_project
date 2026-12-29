@@ -53,5 +53,14 @@ ON CONFLICT (client_id) DO NOTHING`, id)
 	_, err = store.GetClient(ctx, "no-such-client")
 	if !errors.Is(err, ErrClientNotFound) {
 		t.Errorf("want ErrClientNotFound, got %v", err)
+
+		_, err = pool.Exec(ctx, "UPDATE clients SET active = false WHERE client_id = $1", id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = store.GetClient(ctx, id)
+		if !errors.Is(err, ErrClientNotFound) {
+			t.Errorf("blocked client: want ErrClientNotFound, got %v", err)
+		}
 	}
 }
