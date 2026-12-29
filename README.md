@@ -10,8 +10,8 @@
 |---|---|---|---|
 | [core/](core/README.md) | Основная логика: проекты, доски, карточки, права | не выбран | не назначен |
 | [core/auth/](core/auth/README.md) | Сервер авторизации | Go | MallyCent |
-| [web/](web/README.md) | Web-клиент и его бэкенд | не выбран | не назначен |
-| [telegram-bot/](telegram-bot/README.md) | Telegram-бот | не выбран | не назначен |
+| [web/](web/README.md) | Web-клиент и его бэкенд | C++ | не назначен |
+| [telegram-bot/](telegram-bot/README.md) | Telegram-бот | C++ | не назначен |
 | [mcp/](mcp/README.md) | MCP-сервер для ИИ-агентов | не выбран | не назначен |
 
 ## Обязательные требования
