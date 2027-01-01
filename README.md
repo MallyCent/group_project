@@ -8,9 +8,9 @@
 
 | Папка | Что сюда класть | Язык | Ответственный |
 |---|---|---|---|
-| [core/](core/README.md) | Основная логика: проекты, доски, карточки, права | не выбран | не назначен |
+| [core/](core/README.md) | Основная логика: проекты, доски, карточки, права | Go | Brad468 |
 | [core/auth/](core/auth/README.md) | Сервер авторизации | Go | MallyCent |
-| [web/](web/README.md) | Web-клиент и его бэкенд | C++ | не назначен |
+| [web/](web/README.md) | Web-клиент и его бэкенд | C++ | SanrayInSolarSystem |
 | [telegram-bot/](telegram-bot/README.md) | Telegram-бот | C++ | не назначен |
 | [mcp/](mcp/README.md) | MCP-сервер для ИИ-агентов | не выбран | не назначен |
 
