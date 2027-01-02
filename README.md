@@ -11,7 +11,7 @@
 | [core/](core/README.md) | Основная логика: проекты, доски, карточки, права | Go | Brad468 |
 | [core/auth/](core/auth/README.md) | Сервер авторизации | Go | MallyCent |
 | [web/](web/README.md) | Web-клиент и его бэкенд | C++ | SanrayInSolarSystem |
-| [telegram-bot/](telegram-bot/README.md) | Telegram-бот | C++ | не назначен |
+| [telegram-bot/](telegram-bot/README.md) | Telegram-бот | C++ | ToraMiu |
 | [mcp/](mcp/README.md) | MCP-сервер для ИИ-агентов | не выбран | не назначен |
 
 ## Обязательные требования
